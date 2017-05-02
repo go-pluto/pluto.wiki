@@ -1,5 +1,3 @@
-# Verification
-
 ## Unordered List of Resources
 
 * [Automated Reasoning](https://en.wikipedia.org/wiki/Automated_reasoning)
