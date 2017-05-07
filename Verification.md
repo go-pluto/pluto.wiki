@@ -1,3 +1,8 @@
+## Challenge
+The main challenge of the verification is to show that the application state converges. By _converge_ we mean, that whenever  pluto workers are modifying their local state, the state of the workers will be identical after all messages are exchanged. 
+
+We make several assumptions to the system model and the underlying network layer, which we discuss on this page.
+
 ## Unordered List of Resources
 
 * [Automated Reasoning](https://en.wikipedia.org/wiki/Automated_reasoning)
