@@ -20,10 +20,9 @@ Our system consists of:
   * __Internal messages__, such as downstream operations from the CRDT layer.
 * We have an _asynchronous_ system, i.e. there is no relative speed between the processes.
 * For now, we assume _causal delivery_ of the messages.
+* Processes can crash, links can break. However, we assume that the state of a crashed process can be recovered and that unsuccessful transmissions are noticed.
 
 Having this relatively _traditional_ model of a distributed system, we can start to implement the processes. For now, we do not want to go into details. The basic intuition of the implementations is, that a process stores the application state in a CRDT. All incoming IMAP messages are translated to an operation on the CRDT. According to the specification of the CRDT, downstream operations are sent to all replica in order to achieve convergence.
-
-__TODO:__ add a description of the failures we are tolerating.
 
 ## Convergence
 In order to actually verify something, we need to express which properties are desirable for our system. In our case, the leading property is __convergence__. Now, what do we mean by that?
