@@ -1,5 +1,8 @@
 We are using this wiki to keep track of discussions and ToDos in our weekly meetings. Furthermore, domain explorations and ideas will be kept note here.
 
+## Project [[Vision]]
+We summarize our plans and contributions on our [[Vision]] page. Feel free to join the discussion about the future direction of this project. 
+
 ## [[Verification]]
 One of the fundamental design concepts behind pluto's engineering is, to build on top of proven mechanisms to ensure reliability and correct behavior. There is, however, a certain gap between the _theoretical_ properties and _implemented_ application. We bridge this gap by modeling an abstraction of our implementation with a suitable formalism, which we discuss on our [[Verification]] page.
 
