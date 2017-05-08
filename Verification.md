@@ -28,7 +28,11 @@ In order to actually verify something, we need to express which properties are d
 
 [Eventual consistency](https://en.wikipedia.org/wiki/Eventual_consistency) essentially contains the notion of convergence. In the simplest definition, a system provides eventual consistency when an identical state of all replica is reached when all messages are exchanged. We note that there are several definitions and multiple levels of granularity.
 
-In our system, we need to express this property and prove that this property holds as long as the assumptions are fulfilled. A formal description of this property could look like this:
+In our system, we need to express this property and prove that this property holds as long as the assumptions are fulfilled. A description of this property could look like this:
+
+> __Convergence Theorem:__ in every finite and _complete_ trace of our system, we see that the application state of all processes is identical in the first and in the last configuration.
+
+Now, this definition is relatively in concrete for the moment. We note that several things are not well defined (complete trace, configuration, etc.). However, we plan to make things more concrete over the following weeks. The current state can be read in the bluepaper of the [verification repository](https://github.com/numbleroot/pluto-verification).
 
 ## Unordered List of Resources
 
