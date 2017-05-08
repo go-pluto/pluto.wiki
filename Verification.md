@@ -3,6 +3,33 @@ The main challenge of the verification is to show that the application state con
 
 We make several assumptions to the system model and the underlying network layer, which we discuss on this page.
 
+## System Model
+Modeling a system is tough. In general, a [model](https://en.wikipedia.org/wiki/Conceptual_model_(computer_science)) provides a certain abstraction from real-world details and implementations. In the same time, we do not want to loose the connection to the working system by _over-abstracting_ all interesting features. On the other hand, we need to be able to express our implementation and the environment precisely, but without rewriting the source code. The major challenge is to find the right level of abstraction for this purpose.
+
+For pluto, we identified the implemented __CRDT layer__ as most interesting to reason about. A suitable system model therefor should cover how the IMAP state is stored, and how all IMAP commands are processed. Because pluto promises convergence of diverged replica, the surrounding components and the network architecture must be modeled as well. This leads to a _classical_ model of a distributed system. Luckily, we are able to build on top of decades of distributed systems research.
+
+For now, we build our model with the essentials provided by [Nancy Lynch](https://people.csail.mit.edu/lynch/). __Hint:__ her book [Distributed Algorithms](https://dl.acm.org/citation.cfm?id=525656) is one of the most fundamental books for distributed systems. We begin by defining plutos environment before we discuss the implementation of the IMAP state.
+
+Our system consists of:
+* A set of processes _P_, which can be seen as multiple instances of pluto.
+* A network of communication channels between all processes.
+* One process can send and receive messages, we distinguish between the following types of messages:
+  * __IMAP messages__, such as `CREATE`, `DELETE`, `APPEND`, `STORE`, etc. with their parameters.
+  * __Internal messages__, such as downstream operations from the CRDT layer.
+* We have an _asynchronous_ system, i.e. there is no relative speed between the processes.
+* For now, we assume _causal delivery_ of the messages.
+
+Having this relatively _traditional_ model of a distributed system, we can start to implement the processes. For now, we do not want to go into details. The basic intuition of the implementations is, that a process stores the application state in a CRDT. All incoming IMAP messages are translated to an operation on the CRDT. According to the specification of the CRDT, downstream operations are sent to all replica in order to achieve convergence.
+
+__TODO:__ add a description of the failures we are tolerating.
+
+## Convergence
+In order to actually verify something, we need to express which properties are desirable for our system. In our case, the leading property is __convergence__. Now, what do we mean by that?
+
+[Eventual consistency](https://en.wikipedia.org/wiki/Eventual_consistency) essentially contains the notion of convergence. In the simplest definition, a system provides eventual consistency when an identical state of all replica is reached when all messages are exchanged. We note that there are several definitions and multiple levels of granularity.
+
+In our system, we need to express this property and prove that this property holds as long as the assumptions are fulfilled. A formal description of this property could look like this:
+
 ## Unordered List of Resources
 
 * [Automated Reasoning](https://en.wikipedia.org/wiki/Automated_reasoning)
