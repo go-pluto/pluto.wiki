@@ -1,3 +1,5 @@
+>__Disclamer:__ This page contains our thoughts about the verification of the pluto-concept. We are excited to discuss promising approaches. Feel free to leave a comment or an issue to get in touch. Keep in mind that the following text is not intended to be full of details. 
+
 ## Challenge
 The main challenge of the verification is to show that the application state converges. By _converge_ we mean, that whenever  pluto workers are modifying their local state, the state of the workers will be identical after all messages are exchanged. 
 
@@ -34,11 +36,13 @@ In our system, we need to express this property and prove that this property hol
 
 Now, this definition is relatively in concrete for the moment. We note that several things are not well defined (complete trace, configuration, etc.). However, we plan to make things more concrete over the following weeks. The current state can be read in the bluepaper of the [verification repository](https://github.com/numbleroot/pluto-verification).
 
-## Unordered List of Resources
-
+## How to prove?
+Well, there are many options to verify that the convergence property holds in our system. Again, we can be lucky that we can build on top of existing definitions and do not need to start from scratch. Especially reasoning about eventual consistency has been _a thing_ in the past years (e.g. [Buajjani et al](https://dl.acm.org/citation.cfm?id=2535877)). Moreover we have seen work from [Peter Zeller](https://github.com/peterzeller) on [verifying CRDTs](https://link.springer.com/chapter/10.1007%2F978-3-662-43613-4_3). Thankfully Peter has provided us with some interesting starting points to explore the world of (semi) automatic proofs: 
 * [Automated Reasoning](https://en.wikipedia.org/wiki/Automated_reasoning)
 * [Automated Theorem Proving (ATP)](https://en.wikipedia.org/wiki/Automated_theorem_proving)
 * [Overview of ATP](http://www.cs.miami.edu/~tptp/OverviewOfATP.html)
 * [Script for a course on ATP](https://www.cs.cmu.edu/~fp/courses/atp/handouts/atp.pdf)
 * [Book "Concrete Semantics" (Isabelle intro)](http://www.concrete-semantics.org/)
 * ["This is Boogie 2"](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/krml178.pdf)
+
+We will explore these options in the following weeks. However, we will probably start by writing a _good old_ paper based proof sketch before trying something more automated. As mentioned, we will document our progress in our [verification repository](https://github.com/numbleroot/pluto-verification).
