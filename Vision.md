@@ -2,7 +2,7 @@
 
 # Contributions
 
-With pluto, we aim to contribute _novel_ approaches in the fields of Cloud Engineering, Fault Tolerance, Verification, and ultimately Distributed Systems research. The pluto project is a research project in the first place. However, instead of only developing a new concept, we are committed to bring our ideas to life by providing well engineered software based on strong concepts and literally proven mechanisms.
+With pluto, we aim to contribute _novel_ approaches in the fields of Cloud Engineering, Fault Tolerance, Verification, and ultimately Distributed Systems research. The pluto project is a research project in the first place. However, instead of only developing a new concept, we are committed to bring our ideas to life by providing well-engineered software based on strong concepts and literally proven mechanisms.
 
 Therefore, we plan to contribute the following:
 * **Propose an IMAP CRDT** - we model IMAP commands as operations on a CRDT. The proposed datatype enables a more flexible way to handle application state in an IMAP system.
