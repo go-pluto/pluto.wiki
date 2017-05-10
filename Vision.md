@@ -6,6 +6,6 @@ With pluto, we aim to contribute _novel_ approaches in the fields of Cloud Engin
 
 Therefore, we plan to contribute the following:
 * **Propose an IMAP CRDT** - we model IMAP commands as operations on a CRDT. The proposed datatype enables a more flexible way to handle application state in an IMAP system.
-  * **Verify the convergence** - we give certainty that the application state converges and that our promises hold. We provide an adequate system model and propose the necessary definitions and lemmas to express the pluto's behavior. All propositions are formally verified and _maybe_ machine checked.
+  * **Verify its convergence** - we give certainty that the application state converges and that our promises hold. We provide an adequate system model and propose the necessary definitions and lemmas to express pluto's behavior. All propositions are formally verified and _maybe_ even machine-checked.
 
  
