@@ -1,4 +1,4 @@
->__Disclamer:__ This page contains our thoughts about the vision of the pluto project. We are excited to discuss promising directions for pluto. Feel free to leave a comment or an issue to get in touch. Also note, that this reflects the initial motivation. Elements might change or get dropped completely as the semester progresses.
+> **Disclamer:** This page contains our thoughts about the vision of the pluto project. We are excited to discuss promising directions for pluto. Feel free to leave a comment or an issue to get in touch. Also note, that this reflects the initial motivation. Elements might change or get dropped completely as the semester progresses.
 
 # Contributions
 
