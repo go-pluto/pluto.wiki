@@ -38,7 +38,7 @@ Multiple metrics might be of interest, possibly on quite low levels:
   * How can we export these metrics fast and efficiently?
   * What conclusions are we even able to draw from them?
   * How can we represent these conclusions most usefully?
-* Finding the most fitting and competetively optimized Dovecot setup
+* Finding the most fitting and competitively optimized Dovecot setup
 
 
 ## Needed
