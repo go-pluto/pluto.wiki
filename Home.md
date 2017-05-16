@@ -21,3 +21,4 @@ We discuss ideas and challenges of properly evaluating our system against state-
 * [[2017-04-27|Meeting-2017-04-27]]
 * [[2017-05-04|Meeting-2017-05-04]]
 * [[2017-05-11|Meeting-2017-05-11]]
+* [[2017-05-19|Meeting-2017-05-19]]
