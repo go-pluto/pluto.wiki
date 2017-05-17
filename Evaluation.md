@@ -39,6 +39,9 @@ Multiple metrics might be of interest, possibly on quite low levels:
   * What conclusions are we even able to draw from them?
   * How can we represent these conclusions most usefully?
 * Finding the most fitting and competitively optimized Dovecot setup
+  * Consider:
+    * https://wiki.dovecot.org/Replication
+    * https://wiki.dovecot.org/PerformanceTuning
 
 
 ## Needed
