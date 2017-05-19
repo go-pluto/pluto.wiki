@@ -50,5 +50,6 @@ Multiple metrics might be of interest, possibly on quite low levels:
 * A fault injection framework usable in kubernetes deployments (needed: node crash, link failure, latency injection)
   * [Pumba](https://github.com/gaia-adm/pumba)?
   * [Chaos Monkey](https://github.com/Netflix/chaosmonkey)?
+  * [ChaosKube](https://github.com/kubernetes/charts/tree/master/stable/chaoskube)
   * ...?
 * A metrics capture and export tool / collector
