@@ -26,7 +26,7 @@ Therefore, we plan to contribute the following:
 * **Evaluate the boundaries of pluto's and Dovecot's synchronization mechanisms** - e.g. what is the average time for an operation to become visible on all nodes. Is there a threat to our system/queuing model?
 
 ### Deployment
-* for the moment it is unclear if the kubernetes setup is a contribution.
+* **Propose a Kubernetes based Deployment for planet-scale Dovecot** - we compare pluto against Dovecot. Hence, we provide different Dovecot setups for a planet-scale IMAP service.
 
 ### Implementation
 
