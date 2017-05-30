@@ -1,14 +1,14 @@
 >__Disclamer:__ This page contains our thoughts about the verification of the pluto-concept. We are excited to discuss promising approaches. Feel free to leave a comment or an issue to get in touch. Keep in mind that the following text is not intended to be full of details. 
 
 ## Challenge
-The main challenge of the verification is to show that the application state converges. By _converge_ we mean, that whenever  pluto workers are modifying their local state, the state of the workers will be identical after all messages are exchanged. 
+The main challenge of the verification is to show that the application state converges. By _converge_ we mean, that whenever pluto workers are modifying their local state, the state of the workers will be identical after all messages are exchanged. 
 
 We make several assumptions to the system model and the underlying network layer, which we discuss on this page.
 
 ## System Model
 Modeling a system is tough. In general, a [model](https://en.wikipedia.org/wiki/Conceptual_model_(computer_science)) provides a certain abstraction from real-world details and implementations. In the same time, we do not want to loose the connection to the working system by _over-abstracting_ all interesting features. On the other hand, we need to be able to express our implementation and the environment precisely, but without rewriting the source code. The major challenge is to find the right level of abstraction for this purpose.
 
-For pluto, we identified the implemented __CRDT layer__ as most interesting to reason about. A suitable system model therefor should cover how the IMAP state is stored, and how all IMAP commands are processed. Because pluto promises convergence of diverged replica, the surrounding components and the network architecture must be modeled as well. This leads to a _classical_ model of a distributed system. Luckily, we are able to build on top of decades of distributed systems research.
+For pluto, we identified the implemented __CRDT layer__ as most interesting to reason about. A suitable system model therefore should cover how the IMAP state is stored, and how all IMAP commands are processed. Because pluto promises convergence of diverged replica, the surrounding components and the network architecture must be modeled as well. This leads to a _classical_ model of a distributed system. Luckily, we are able to build on top of decades of distributed systems research.
 
 For now, we build our model with the essentials provided by [Nancy Lynch](https://people.csail.mit.edu/lynch/). __Hint:__ her book [Distributed Algorithms](https://dl.acm.org/citation.cfm?id=525656) is one of the most fundamental books for distributed systems. We begin by defining plutos environment before we discuss the implementation of the IMAP state.
 
@@ -33,7 +33,7 @@ In our system, we need to express this property and prove that this property hol
 
 > __Convergence Theorem:__ in every finite and _complete_ trace of our system, we see that the application state of all processes is identical in the first and in the last configuration.
 
-Now, this definition is relatively in concrete for the moment. We note that several things are not well defined (complete trace, configuration, etc.). However, we plan to make things more concrete over the following weeks. The current state can be read in the bluepaper of the [verification repository](https://github.com/numbleroot/pluto-verification).
+Now, this definition is relatively in concrete for the moment. We note that several things are not well defined (complete trace, configuration, etc.). However, we plan to make things more concrete over the following weeks. The current state can be followed in the [verification repository](https://github.com/numbleroot/pluto-verification).
 
 ## How to prove?
 Well, there are many options to verify that the convergence property holds in our system. Again, we can be lucky that we can build on top of existing definitions and do not need to start from scratch. Especially reasoning about eventual consistency has been _a thing_ in the past years (e.g. [Buajjani et al](https://dl.acm.org/citation.cfm?id=2535877)). Moreover we have seen work from [Peter Zeller](https://github.com/peterzeller) on [verifying CRDTs](https://link.springer.com/chapter/10.1007%2F978-3-662-43613-4_3). Thankfully Peter has provided us with some interesting starting points to explore the world of (semi) automatic proofs: 
@@ -44,4 +44,4 @@ Well, there are many options to verify that the convergence property holds in ou
 * [Book "Concrete Semantics" (Isabelle intro)](http://www.concrete-semantics.org/)
 * ["This is Boogie 2"](https://www.microsoft.com/en-us/research/wp-content/uploads/2016/12/krml178.pdf)
 
-We will explore these options in the following weeks. However, we will probably start by writing a _good old_ paper based proof sketch before trying something more automated. As mentioned, we will document our progress in our [verification repository](https://github.com/numbleroot/pluto-verification).
+We are happy to announce that we already achieved the first milestone by verifying the commutativity of pluto's underlying *IMAP CmRDT*. The proof is fully implemented in Isabelle/HOL and the code can be found in our [verification repository](https://github.com/numbleroot/pluto-verification). Moreover, we base the IMAP CmRDT on the *classical* op-based OR-Set, which we also implemented in Isabelle proved to be commutative.
