@@ -13,7 +13,7 @@ One of the fundamental design concepts behind pluto's engineering is, to build o
 
 ## [[Evaluation]]
 
-We discuss ideas and challenges of properly evaluating our system against state-of-the-art approaches on our [[Evaluation]] page.
+We discuss ideas and challenges of properly evaluating our system against state-of-the-art approaches on our [[Evaluation]] page. Moreover, we discuss how a proper [[IMAP Benchmark]] should look like.
 
 
 ## Meeting protocols
